@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="assets/badge.png">
 <title>Barnet Nightingales FC — 1-3-4-1 Coaching System</title>
 <link rel="icon" href="assets/badge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,21 +21,21 @@
       <div class="hdr-club">Barnet Nightingales FC</div>
       <div class="hdr-badge">9v9 Girls Football · Coaching System</div>
       <div class="hdr-title">1-3-4-1</div>
-      <div class="hdr-sub">GK · 3 Defenders · 4 Midfielders · 1 Striker — Role Cards · Movement Diagrams · 6-Session Training Plan</div>
+      <div class="hdr-sub">GK · 3 Defenders · 4 Midfielders · 1 Striker<span class="hdr-sub-more"> — Role Cards · Movement Diagrams · 6-Session Training Plan</span></div>
     </div>
   </div>
   <div class="tab-bar">
     <button class="tab-btn active" onclick="showTab('roles',this)">
-      <span class="tab-icon">👤</span><span class="tab-label">Role Cards</span>
+      <span class="tab-icon">👤</span><span class="tab-label">Role Cards</span><span class="tab-label-short">Roles</span>
     </button>
     <button class="tab-btn" onclick="showTab('transitions',this)">
-      <span class="tab-icon">🔄</span><span class="tab-label">Transitions</span>
+      <span class="tab-icon">🔄</span><span class="tab-label">Transitions</span><span class="tab-label-short">Transitions</span>
     </button>
     <button class="tab-btn" onclick="showTab('sessions',this)">
-      <span class="tab-icon">📋</span><span class="tab-label">Training Sessions</span>
+      <span class="tab-icon">📋</span><span class="tab-label">Training Sessions</span><span class="tab-label-short">Sessions</span>
     </button>
     <button class="tab-btn" onclick="showTab('rules',this)">
-      <span class="tab-icon">📌</span><span class="tab-label">Rules &amp; Principles</span>
+      <span class="tab-icon">📌</span><span class="tab-label">Rules &amp; Principles</span><span class="tab-label-short">Rules</span>
     </button>
   </div>
 </div>
@@ -44,13 +46,15 @@
 <!-- ══════════════════════════════════════════════════════════════ ROLE CARDS -->
 <div id="tab-roles" class="tab-panel active">
 
-  <div class="pos-bar" id="pos-bar"></div>
+  <div class="role-controls" id="role-controls">
+    <div class="pos-bar" id="pos-bar" role="group" aria-label="Choose a position"></div>
 
-  <div class="phase-wrap">
-    <button class="phase-btn active-defend" id="btn-defend" onclick="setPhase('defend')">🛡️ Defending</button>
-    <button class="phase-btn" id="btn-attack" onclick="setPhase('attack')">⚡ Attacking</button>
-    <button class="phase-btn" id="btn-build" onclick="setPhase('build')">🧱 Build-up</button>
-    <button class="phase-btn" id="btn-press" onclick="setPhase('press')">🎯 Pressing</button>
+    <div class="phase-wrap" role="group" aria-label="Choose a phase of play">
+      <button class="phase-btn active-defend" id="btn-defend" onclick="setPhase('defend')"><span class="ph-ico" aria-hidden="true">🛡️</span><span>Defending</span></button>
+      <button class="phase-btn" id="btn-attack" onclick="setPhase('attack')"><span class="ph-ico" aria-hidden="true">⚡</span><span>Attacking</span></button>
+      <button class="phase-btn" id="btn-build" onclick="setPhase('build')"><span class="ph-ico" aria-hidden="true">🧱</span><span>Build-up</span></button>
+      <button class="phase-btn" id="btn-press" onclick="setPhase('press')"><span class="ph-ico" aria-hidden="true">🎯</span><span>Pressing</span></button>
+    </div>
   </div>
 
   <!-- Main role card -->

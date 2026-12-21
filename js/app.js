@@ -19,7 +19,7 @@ function dot(x,y,color,label,active,size=9){
   const glow = active ? `<circle cx="${x}" cy="${y}" r="${size+5}" fill="${color}" opacity=".2"/>` : '';
   const fill = active ? color : 'rgba(255,255,255,.13)';
   const sw = active ? 2.5 : 1.5;
-  const fs = label.length > 2 ? 4.8 : 5.5;
+  const fs = label.length > 2 ? 5.6 : 6.6;
   return `${glow}<circle cx="${x}" cy="${y}" r="${size}" fill="${fill}" stroke="${color}" stroke-width="${sw}"/>
     <text x="${x}" y="${y+fs*0.36}" text-anchor="middle" font-size="${fs}" fill="white" font-family="sans-serif" font-weight="bold">${label}</text>`;
 }
@@ -44,7 +44,7 @@ function getArrows(selected,phase){
 function buildPitchSVG(selected,phase,maxWidth='200px'){
   const players = getPlayers(phase);
   const arrows = getArrows(selected,phase);
-  let html = `<svg viewBox="0 0 200 280" class="pitch-svg" style="max-width:${maxWidth}" role="img" aria-label="${PHASES[phase].label} shape">`;
+  let html = `<svg viewBox="0 0 200 280" class="pitch-svg"${maxWidth?` style="max-width:${maxWidth}"`:''} role="img" aria-label="${PHASES[phase].label} shape">`;
   html += pitchBase();
   arrows.forEach(a=>html+=arrow(...a));
   players.forEach(p=>html+=dot(p.x,p.y,p.color,p.label,selected===p.pos));
@@ -79,11 +79,29 @@ function showTab(id,btn){
 
 // ════════════════════════════════════════════════════════ ROLES
 
-function setPos(id){
+function setPos(id,fromQuick){
   currentPos = id;
   renderRoleCard();
   renderQuickGrid();
+  bringCardIntoView(fromQuick);
 }
+
+// On phones and tablets the card can be scrolled out of view: bring it back
+// so the player sees what changed.
+function bringCardIntoView(force){
+  const card = document.getElementById('role-card');
+  const controls = document.getElementById('role-controls');
+  const top = card.getBoundingClientRect().top;
+  const limit = controls ? controls.getBoundingClientRect().bottom : 0;
+  if(force || top < limit - 4) card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// Keep the card's scroll position clear of the pinned position/phase bar.
+function updateControlsHeight(){
+  const c = document.getElementById('role-controls');
+  if(c) document.documentElement.style.setProperty('--controls-h', (c.offsetHeight + 12) + 'px');
+}
+window.addEventListener('resize', updateControlsHeight, {passive:true});
 
 function setPhase(ph){
   currentPhase = ph;
@@ -92,6 +110,7 @@ function setPhase(ph){
   });
   renderRoleCard();
   renderQuickGrid();
+  bringCardIntoView(false);
   document.getElementById('quick-label').textContent =
     'All Positions — Quick Reference (' + PHASES[ph].label + ')';
 }
@@ -127,7 +146,7 @@ function renderRoleCard(){
     <div class="role-card-body">
       <div class="pitch-col">
         <div class="pitch-label">Movement Diagram — ${P.label}</div>
-        ${buildPitchSVG(currentPos,currentPhase,'180px')}
+        ${buildPitchSVG(currentPos,currentPhase,null)}
         <div class="pitch-legend">
           <div class="legend-row"><div class="legend-dot" style="background:${p.color}"></div><span class="legend-text">${p.label} (active)</span></div>
           <div class="legend-row"><div class="legend-dot" style="background:rgba(255,255,255,.25)"></div><span class="legend-text">Other players</span></div>
@@ -153,7 +172,7 @@ function renderQuickGrid(){
   document.getElementById('quick-grid').innerHTML = POSITIONS.map(pos=>`
     <div class="quick-card ${currentPos===pos.id?'selected':''}"
       style="${currentPos===pos.id?'background:'+pos.bg+';border-color:'+pos.color+';--pos-color:'+pos.color:''}"
-      onclick="setPos('${pos.id}')">
+      onclick="setPos('${pos.id}',true)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setPos('${pos.id}',true)}">
       <div class="quick-card-hdr">
         <div class="quick-badge" style="background:${pos.color}22;border-color:${pos.color};color:${pos.color}">${pos.num}</div>
         <div>
@@ -350,24 +369,24 @@ function renderTransitions(){
         </div>
         <div class="trans-player-body ${i===0?'open':''}">
           <div class="trans-player-content">
-            <div style="text-align:center">
+            <div class="trans-mini">
               ${(()=>{
                 const beforePhase = isD2A ? 'defend' : 'attack';
                 const afterPhase  = isD2A ? 'attack' : 'defend';
                 function miniP(phase, labelText){
                   const players2 = getPlayers(phase);
-                  let h2 = `<div style="margin-bottom:.75rem"><div style="font-family:monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:${isD2A?'#f87171':'#34d399'};margin-bottom:.4rem">${labelText}</div>`;
+                  let h2 = `<div class="trans-mini-pitch"><div class="mini-label" style="color:${isD2A?'#f87171':'#34d399'}">${labelText}</div>`;
                   h2 += `<svg viewBox="0 0 200 280" style="width:100%;max-width:140px;display:block;margin:0 auto">`;
                   h2 += pitchBase();
                   players2.forEach(p => h2 += dot(p.x, p.y, p.color, p.label, p.pos === pl.id));
                   h2 += '</svg></div>';
                   return h2;
                 }
-                return miniP(beforePhase, 'Before') + '<div style="font-size:1.2rem;text-align:center;margin-bottom:.75rem">↓</div>' + miniP(afterPhase, 'After');
+                return miniP(beforePhase, 'Before') + '<div class="trans-mini-arrow" aria-hidden="true">↓</div>' + miniP(afterPhase, 'After');
               })()}
             </div>
             <div>
-              <div style="font-family:monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:${pl.color};margin-bottom:.6rem">Step-by-Step</div>
+              <div class="steps-label" style="color:${pl.color}">Step-by-Step</div>
               <div class="trans-steps">
                 ${pl.steps.map(s=>`
                   <div class="trans-step">
@@ -418,6 +437,7 @@ renderRoleCard();
 renderQuickGrid();
 renderSessions();
 renderRules();
+updateControlsHeight();
 
 
 // ════════════════════════════════════════════════════════ UX

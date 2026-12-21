@@ -2,6 +2,14 @@
 
 Role cards, movement diagrams, transitions, a 6-session training plan, and rules & principles for our 9v9 **1-3-4-1** (GK · 3 defenders · 4 midfielders · 1 striker).
 
+## Works on phones, tablets and computers
+
+- **Phones:** the four tabs sit in a bar at the bottom of the screen, like an app. The position and phase buttons stay pinned at the top while you scroll. You can swipe the row of positions sideways. The pitch diagrams fill the width of the screen.
+- **Tablets:** the pitch sits beside the card text in a wider column.
+- **Everything:** no text is smaller than 12px and every button is at least 44px tall. Tapping a card in "Quick Reference" jumps up to that card. It works with the notch and home bar on iPhones.
+
+Tip: on a phone, use *Add to Home Screen* (Safari share menu, or Chrome ⋮ menu) to open it like an app, with the club badge as the icon.
+
 ## Files
 
 | File | What it is | Edit it to… |

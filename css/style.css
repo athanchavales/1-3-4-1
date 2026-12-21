@@ -639,3 +639,130 @@ button:focus-visible{
 .hdr-title{color:#FFE600}
 .hdr-sub{margin-bottom:0}
 .tab-btn.active{color:#FFE600;border-bottom-color:#FFE600;background:rgba(255,230,0,.08)}
+
+/* ═══════════════════════════════════════════════════
+   MOBILE & TABLET FRIENDLY
+   Phones  : ≤ 639px  — bottom tab bar, pinned position/phase bar, big pitch
+   Tablets : 640–1023px — bigger pitch column
+   ═══════════════════════════════════════════════════ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tab-label-short{display:none}
+.hdr-badge{font-size:max(12px,clamp(.55rem,.9vw,.75rem))}
+.hdr{padding-left:max(clamp(.75rem,4vw,2rem),env(safe-area-inset-left));padding-right:max(clamp(.75rem,4vw,2rem),env(safe-area-inset-right))}
+
+/* Phase buttons: icon + word */
+.phase-btn{display:flex;align-items:center;justify-content:center;gap:.4rem}
+.ph-ico{line-height:1}
+
+/* Position + phase bar stays pinned while you read the card */
+.role-controls{
+  position:sticky;top:0;z-index:50;
+  background:#0a0a0a;
+  padding:.6rem 0 .6rem;margin:0 0 1rem;
+  border-bottom:1px solid rgba(255,230,0,.18);
+}
+.role-controls .pos-bar{margin-bottom:.5rem}
+.role-controls .phase-wrap{margin-bottom:0}
+#role-card{scroll-margin-top:var(--controls-h,150px)}
+.quick-card:focus-visible{outline:2px solid #FFE600;outline-offset:2px}
+
+/* Transition Before / After pitches */
+.trans-mini{text-align:center}
+.trans-mini-pitch{margin-bottom:.75rem}
+.steps-label{font-family:monospace;font-size:max(12px,.6rem);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
+.mini-label{font-family:monospace;font-size:max(12px,.6rem);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.trans-mini-arrow{font-size:1.2rem;text-align:center;margin-bottom:.75rem}
+
+/* Touch screens: no sticky hover colours after a tap */
+@media(hover:none){
+  .tab-btn:hover,.drill-hdr:hover,.trans-player-hdr:hover{background:inherit}
+  .session-card:hover,.drill-card:hover{box-shadow:none}
+}
+
+/* ── Tablets and up: larger pitch column ── */
+@media(min-width:640px){
+  .role-card-body{grid-template-columns:280px 1fr}
+  .pitch-svg{max-width:250px}
+}
+@media(min-width:1024px){
+  .role-card-body{grid-template-columns:310px 1fr}
+  .pitch-svg{max-width:280px}
+}
+@media(min-width:640px) and (max-width:1023px){
+  .trans-player-content{grid-template-columns:220px 1fr}
+}
+
+/* ── Phones ── */
+@media(max-width:639px){
+  /* Header: shorter */
+  .hdr{padding-bottom:.9rem}
+  .hdr-brand{margin-bottom:0}
+  .hdr-sub-more{display:none}
+  .hdr-title{font-size:2.4rem}
+
+  /* Bottom tab bar, like a phone app */
+  .tab-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:100;
+    grid-template-columns:repeat(4,1fr);
+    background:#000;border-top:3px solid #FFE600;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .tab-btn{
+    flex-direction:column;gap:.15rem;
+    padding:.45rem .2rem;min-height:60px;
+    font-size:12px;line-height:1.1;
+    border-top:none!important;border-right:none!important;border-bottom:none;
+    color:#94a3b8;
+  }
+  .tab-btn .tab-icon{font-size:1.3rem}
+  .tab-btn .tab-label{display:none}
+  .tab-btn .tab-label-short{display:block}
+  .tab-btn.active{background:rgba(255,230,0,.12);border-bottom-color:transparent}
+  main{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+  #back-top{bottom:calc(78px + env(safe-area-inset-bottom));right:1rem}
+
+  /* Positions: one swipeable row */
+  .pos-bar{
+    flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    scroll-snap-type:x proximity;
+    margin-left:-.75rem;margin-right:-.75rem;padding:0 .75rem 2px;
+  }
+  .pos-bar::-webkit-scrollbar{display:none}
+  .pos-btn{flex-shrink:0;scroll-snap-align:start;min-width:52px}
+
+  /* Phases: one row of four */
+  .phase-wrap{grid-template-columns:repeat(4,1fr);gap:.25rem;padding:.25rem}
+  .phase-btn{flex-direction:column;gap:.15rem;padding:.35rem .15rem;font-size:12px;line-height:1.1;min-height:54px}
+  .ph-ico{font-size:1.2rem}
+
+  /* Role card: big pitch on top, legend under it */
+  .pitch-col{flex-direction:column;align-items:center;gap:.6rem}
+  .pitch-svg{width:100%;max-width:340px}
+  .pitch-legend{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.35rem 1rem;width:100%;min-width:0}
+  .role-badge{width:48px;height:48px}
+
+  /* Transitions: Before → After side by side */
+  .trans-mini{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.4rem}
+  .trans-mini-pitch{margin-bottom:0}
+  .trans-mini-pitch svg{max-width:170px!important}
+  .trans-mini-arrow{margin-bottom:0;transform:rotate(-90deg)}
+  .trans-flow{gap:.5rem}
+  .trans-shape{padding:.55rem .8rem}
+  .trans-timing-grid{grid-template-columns:repeat(2,1fr)}
+
+  /* Sessions: pitch above the text, centred */
+  .drill-grid > div:first-child{display:flex;justify-content:center}
+  .drill-grid .mini-svg{max-width:200px!important}
+
+  /* Nothing smaller than 12px */
+  .hdr-badge,.section-label,.pitch-label,.moves-label,.legend-text,
+  .trans-shape small,.trans-trigger-label,.trans-pitch-title,.mini-label,.trans-step-time,
+  .obj-label,.drill-section-label,.focus-label,.tag,.drill-type-tag,.focus-tag,.drill-time,
+  .phase-indicator,.quick-badge,.quick-sub,.role-sub,.trans-player-sub,.steps-label{font-size:12.5px}
+}
+
+/* Phones turned sideways: too short to pin the bar */
+@media(max-height:500px) and (orientation:landscape){
+  .role-controls{position:static}
+}
