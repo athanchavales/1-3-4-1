@@ -25,17 +25,20 @@
     </div>
   </div>
   <div class="tab-bar">
-    <button class="tab-btn active" onclick="showTab('roles',this)">
+    <button class="tab-btn active" data-tab="roles" onclick="showTab('roles',this)">
       <span class="tab-icon">👤</span><span class="tab-label">Role Cards</span><span class="tab-label-short">Roles</span>
     </button>
-    <button class="tab-btn" onclick="showTab('transitions',this)">
+    <button class="tab-btn" data-tab="transitions" onclick="showTab('transitions',this)">
       <span class="tab-icon">🔄</span><span class="tab-label">Transitions</span><span class="tab-label-short">Transitions</span>
     </button>
-    <button class="tab-btn" onclick="showTab('sessions',this)">
+    <button class="tab-btn" data-tab="sessions" onclick="showTab('sessions',this)">
       <span class="tab-icon">📋</span><span class="tab-label">Training Sessions</span><span class="tab-label-short">Sessions</span>
     </button>
-    <button class="tab-btn" onclick="showTab('rules',this)">
+    <button class="tab-btn" data-tab="rules" onclick="showTab('rules',this)">
       <span class="tab-icon">📌</span><span class="tab-label">Rules &amp; Principles</span><span class="tab-label-short">Rules</span>
+    </button>
+    <button class="tab-btn" data-tab="quiz" onclick="showTab('quiz',this)">
+      <span class="tab-icon">❓</span><span class="tab-label">Player Quiz</span><span class="tab-label-short">Quiz</span>
     </button>
   </div>
 </div>
@@ -94,9 +97,103 @@
   <div id="principles-grid"></div>
 </div>
 
+<!-- ══════════════════════════════════════════════════════════════ QUIZ -->
+<div id="tab-quiz" class="tab-panel">
+
+  <!-- Start -->
+  <section id="qz-start" class="qz-screen">
+    <div class="section-label">Player Evaluation</div>
+    <div class="heading">Know Your Role — 20 Questions</div>
+    <p class="qz-lead">Questions from our 1-3-4-1 role cards. Five each on <strong>Defending</strong>, <strong>Attacking</strong>, <strong>Build-up</strong> and <strong>Pressing</strong>.</p>
+    <form id="qz-form" class="qz-card qz-form" autocomplete="off">
+      <label for="qz-name">Your name</label>
+      <input id="qz-name" type="text" required maxlength="40" placeholder="Type your name">
+      <label for="qz-position">Your position</label>
+      <select id="qz-position" required>
+        <option value="" disabled selected>Choose your position</option>
+      </select>
+      <label class="qz-check"><input type="checkbox" id="qz-shuffle" checked> Mix up the question order</label>
+      <label class="qz-check"><input type="checkbox" id="qz-speak"> Read questions aloud</label>
+      <button type="submit" class="qz-btn qz-btn-primary">Start the quiz</button>
+    </form>
+    <div class="qz-row">
+      <button type="button" id="qz-read-card" class="qz-btn">📖 Read my role card first</button>
+      <button type="button" id="qz-coach-btn" class="qz-btn qz-btn-link">Coach: see saved results</button>
+    </div>
+  </section>
+
+  <!-- Question -->
+  <section id="qz-question" class="qz-screen" hidden>
+    <div class="qz-card">
+      <div class="qz-head">
+        <span id="qz-phase" class="qz-pill">Defending</span>
+        <span id="qz-role" class="qz-role"></span>
+        <span id="qz-count" class="qz-count">1 / 20</span>
+      </div>
+      <div class="qz-progress" aria-hidden="true"><div id="qz-bar" class="qz-progress-bar"></div></div>
+      <h2 id="qz-text" class="qz-text" tabindex="-1"></h2>
+      <button type="button" id="qz-speak-btn" class="qz-btn qz-btn-small" aria-label="Read the question aloud">🔊 Read aloud</button>
+      <div id="qz-options" class="qz-options" role="group" aria-labelledby="qz-text"></div>
+      <div id="qz-feedback" class="qz-feedback" role="status" aria-live="polite" hidden></div>
+      <button type="button" id="qz-next" class="qz-btn qz-btn-primary qz-wide" hidden>Next question</button>
+    </div>
+    <button type="button" id="qz-quit" class="qz-btn qz-btn-link">✕ Stop and go back</button>
+  </section>
+
+  <!-- Results -->
+  <section id="qz-results" class="qz-screen" hidden>
+    <div class="qz-card qz-print">
+      <div class="section-label">Result</div>
+      <div class="heading" id="qz-r-name"></div>
+      <p id="qz-r-position" class="qz-lead"></p>
+      <div class="qz-score-wrap">
+        <div class="qz-score"><span id="qz-r-score">0</span><small>/ 20</small></div>
+        <div>
+          <p id="qz-r-level" class="qz-level"></p>
+          <p id="qz-r-message" class="qz-message"></p>
+        </div>
+      </div>
+      <h3 class="qz-h3">By phase</h3>
+      <div id="qz-r-phases" class="qz-phases"></div>
+      <div id="qz-r-missed-wrap">
+        <h3 class="qz-h3">Questions to look at again</h3>
+        <ol id="qz-r-missed" class="qz-missed"></ol>
+      </div>
+      <p id="qz-r-date" class="qz-muted"></p>
+    </div>
+    <div class="qz-row qz-no-print">
+      <button type="button" id="qz-my-card" class="qz-btn">📖 Read my role card</button>
+      <button type="button" id="qz-print" class="qz-btn">🖨️ Print result</button>
+      <button type="button" id="qz-again" class="qz-btn qz-btn-primary">New player</button>
+    </div>
+  </section>
+
+  <!-- Coach -->
+  <section id="qz-coach" class="qz-screen" hidden>
+    <div class="section-label">Coach</div>
+    <div class="heading">Saved Results</div>
+    <p class="qz-muted">Results are saved in this browser, on this device only. Nothing is sent anywhere.</p>
+    <div class="qz-card qz-table-wrap">
+      <table class="qz-table">
+        <thead><tr><th>Date</th><th>Player</th><th>Position</th><th class="num">Total</th><th class="num">Def</th><th class="num">Att</th><th class="num">Build</th><th class="num">Press</th></tr></thead>
+        <tbody id="qz-coach-rows"></tbody>
+      </table>
+      <p id="qz-coach-empty" class="qz-muted" hidden>No results yet.</p>
+    </div>
+    <div class="qz-row qz-no-print">
+      <button type="button" id="qz-csv" class="qz-btn">⬇️ Download CSV</button>
+      <button type="button" id="qz-coach-print" class="qz-btn">🖨️ Print</button>
+      <button type="button" id="qz-clear" class="qz-btn qz-btn-danger">Clear all</button>
+      <button type="button" id="qz-back" class="qz-btn qz-btn-primary">Back</button>
+    </div>
+  </section>
+</div>
+
 </main>
 
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/quiz.js"></script>
 </body>
 </html>
