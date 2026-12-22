@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/badge.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261222-2">
+<link rel="stylesheet" href="css/style.css?v=20261222-3">
 </head>
 <body>
 
@@ -160,6 +160,7 @@
         <ol id="qz-r-missed" class="qz-missed"></ol>
       </div>
       <p id="qz-r-date" class="qz-muted"></p>
+      <p id="qz-save-status" class="qz-save-status qz-no-print" role="status" aria-live="polite"></p>
     </div>
     <div class="qz-row qz-no-print">
       <button type="button" id="qz-my-card" class="qz-btn">📖 Read my role card</button>
@@ -172,7 +173,11 @@
   <section id="qz-coach" class="qz-screen" hidden>
     <div class="section-label">Results</div>
     <div class="heading">All Results</div>
-    <p class="qz-muted">Everyone can see these results. Only the coach can delete them. Results are saved in this browser, on this device only, and nothing is sent anywhere.</p>
+    <p class="qz-muted">Everyone can see these results. Only the coach can delete them.</p>
+    <div class="qz-sync-row qz-no-print">
+      <p id="qz-sync-status" class="qz-sync" role="status" aria-live="polite"></p>
+      <button type="button" id="qz-refresh" class="qz-btn qz-btn-small">🔄 Refresh</button>
+    </div>
     <div class="qz-card qz-table-wrap">
       <table class="qz-table">
         <thead><tr><th>Date</th><th>Player</th><th>Position</th><th class="num">Total</th><th class="num">Def</th><th class="num">Att</th><th class="num">Build</th><th class="num">Press</th><th class="qz-del-col" hidden><span class="qz-sr">Delete</span></th></tr></thead>
@@ -202,6 +207,7 @@
 
       <div id="qz-coach-tools" class="qz-card qz-coach-tools" hidden>
         <p class="qz-coach-on">🔓 Coach mode is on. Tap “🗑 Delete” next to a result to remove it.</p>
+        <p id="qz-coach-msg" class="qz-pin-msg" role="status" aria-live="polite"></p>
         <div class="qz-row">
           <button type="button" id="qz-clear" class="qz-btn qz-btn-danger">Delete all results</button>
           <button type="button" id="qz-change-pin" class="qz-btn">Change coach PIN</button>
@@ -225,9 +231,11 @@
 
 </main>
 
-<script src="js/data.js?v=20261222-2"></script>
-<script src="js/app.js?v=20261222-2"></script>
-<script src="js/questions.js?v=20261222-2"></script>
-<script src="js/quiz.js?v=20261222-2"></script>
+<script src="js/config.js?v=20261222-3"></script>
+<script src="js/data.js?v=20261222-3"></script>
+<script src="js/app.js?v=20261222-3"></script>
+<script src="js/questions.js?v=20261222-3"></script>
+<script src="js/results-store.js?v=20261222-3"></script>
+<script src="js/quiz.js?v=20261222-3"></script>
 </body>
 </html>
