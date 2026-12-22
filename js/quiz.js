@@ -245,28 +245,127 @@
     $("qz-name").focus({ preventScroll: true });
   });
 
-  // ---------- coach ----------
+  // ---------- all results (everyone can view; only the coach can delete) ----------
+  // The coach PIN is never stored as itself, only as a fingerprint (SHA-256).
+  // Starting PIN: 1341. Change it on each device with "Change coach PIN".
+  var DEFAULT_PIN_HASH = "2bdbf11db53ccde6a485ea2f1a1815f484e4dd530a5ef47cb5e0bb7078cecc08";
+  var PIN_KEY = "nightingales-coach-pin";
+  var coachMode = false;
+
+  function pinHash(pin) {
+    var data = new TextEncoder().encode("nightingales:" + pin);
+    return crypto.subtle.digest("SHA-256", data).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    });
+  }
+  function storedHash() {
+    try { return localStorage.getItem(PIN_KEY) || DEFAULT_PIN_HASH; } catch (e) { return DEFAULT_PIN_HASH; }
+  }
+
+  function setCoachMode(on) {
+    coachMode = on;
+    $("qz-coach-tools").hidden = !on;
+    $("qz-unlock-btn").hidden = on;
+    $("qz-pin-form").hidden = true;
+    $("qz-newpin-form").hidden = true;
+    renderCoach();
+  }
+
   function renderCoach() {
-    var rows = loadResults().slice().reverse();
+    var all = loadResults();
     var tb = $("qz-coach-rows");
     tb.innerHTML = "";
-    rows.forEach(function (r) {
-      var tr = document.createElement("tr");
-      [new Date(r.date).toLocaleDateString("en-GB"), r.name, r.position].forEach(function (v) { tr.appendChild(el("td", null, v)); });
-      [r.total + "/20", r.defending + "/5", r.attacking + "/5", r.buildup + "/5", r.pressing + "/5"].forEach(function (v) { tr.appendChild(el("td", "num", v)); });
-      tb.appendChild(tr);
-    });
-    $("qz-coach-empty").hidden = rows.length > 0;
+    document.querySelector(".qz-del-col").hidden = !coachMode;
+    for (var i = all.length - 1; i >= 0; i--) {
+      (function (r, idx) {
+        var tr = document.createElement("tr");
+        [["Date", new Date(r.date).toLocaleDateString("en-GB"), "qz-c-date"], ["Player", r.name, "qz-c-name"], ["Position", r.position, "qz-c-pos"]].forEach(function (v) {
+          var td = el("td", v[2], v[1]); td.setAttribute("data-label", v[0]); tr.appendChild(td);
+        });
+        [["Total", r.total + "/20", "qz-c-total"], ["Def", r.defending + "/5", "qz-c-ph"], ["Att", r.attacking + "/5", "qz-c-ph"], ["Build", r.buildup + "/5", "qz-c-ph"], ["Press", r.pressing + "/5", "qz-c-ph"]].forEach(function (v) {
+          var td = el("td", "num " + v[2], v[1]); td.setAttribute("data-label", v[0]); tr.appendChild(td);
+        });
+        if (coachMode) {
+          var td = el("td", "qz-del-cell");
+          var del = el("button", "qz-del", "🗑 Delete");
+          del.type = "button";
+          del.setAttribute("aria-label", "Delete " + r.name + "'s result from " + new Date(r.date).toLocaleDateString("en-GB"));
+          del.addEventListener("click", function () { deleteOne(idx, r); });
+          td.appendChild(del);
+          tr.appendChild(td);
+        }
+        tb.appendChild(tr);
+      })(all[i], i);
+    }
+    $("qz-coach-empty").hidden = all.length > 0;
   }
-  $("qz-coach-btn").addEventListener("click", function () { renderCoach(); show("qz-coach"); });
-  $("qz-back").addEventListener("click", function () { show("qz-start"); });
+
+  function deleteOne(idx, r) {
+    if (!coachMode) return;
+    if (!window.confirm("Delete " + r.name + "'s result (" + r.total + "/20)? This can't be undone.")) return;
+    var all = loadResults();
+    // Remove the same result even if the list changed since it was drawn
+    var at = all[idx] && all[idx].date === r.date && all[idx].name === r.name ? idx
+           : all.findIndex(function (x) { return x.date === r.date && x.name === r.name; });
+    if (at >= 0) all.splice(at, 1);
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(all)); } catch (e) {}
+    renderCoach();
+  }
+
+  $("qz-coach-btn").addEventListener("click", function () { setCoachMode(false); show("qz-coach"); });
+  $("qz-back").addEventListener("click", function () { setCoachMode(false); show("qz-start"); });
   $("qz-coach-print").addEventListener("click", function () { document.body.classList.add("printing-quiz"); window.print(); });
+
+  // Unlock
+  $("qz-unlock-btn").addEventListener("click", function () {
+    $("qz-pin-form").hidden = false;
+    $("qz-unlock-btn").hidden = true;
+    $("qz-pin-msg").textContent = "";
+    $("qz-pin").value = "";
+    $("qz-pin").focus();
+  });
+  $("qz-pin-cancel").addEventListener("click", function () { setCoachMode(false); });
+  $("qz-pin-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var pin = $("qz-pin").value.trim();
+    if (!window.crypto || !crypto.subtle) { $("qz-pin-msg").textContent = "This browser can't check the PIN. Open the app from its https:// address."; return; }
+    pinHash(pin).then(function (h) {
+      if (h === storedHash()) { setCoachMode(true); $("qz-coach-tools").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+      else { $("qz-pin-msg").textContent = "That PIN isn't right. Try again."; $("qz-pin").value = ""; $("qz-pin").focus(); }
+    });
+  });
+
+  // Coach tools
+  $("qz-lock").addEventListener("click", function () { setCoachMode(false); });
   $("qz-clear").addEventListener("click", function () {
-    if (window.confirm("Delete all saved quiz results on this device?")) {
+    if (!coachMode) return;
+    if (window.confirm("Delete ALL saved quiz results on this device? This can't be undone.")) {
       try { localStorage.removeItem(STORE_KEY); } catch (e) {}
       renderCoach();
     }
   });
+  $("qz-change-pin").addEventListener("click", function () {
+    $("qz-newpin-form").hidden = false;
+    $("qz-newpin-msg").textContent = "";
+    $("qz-newpin").value = ""; $("qz-newpin2").value = "";
+    $("qz-newpin").focus();
+  });
+  $("qz-newpin-cancel").addEventListener("click", function () { $("qz-newpin-form").hidden = true; });
+  $("qz-newpin-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!coachMode) return;
+    var a = $("qz-newpin").value.trim(), b = $("qz-newpin2").value.trim();
+    var msg = $("qz-newpin-msg");
+    msg.style.color = "";
+    if (!/^\d{4,12}$/.test(a)) { msg.textContent = "Use 4 to 12 numbers."; return; }
+    if (a !== b) { msg.textContent = "The two PINs don't match."; return; }
+    pinHash(a).then(function (h) {
+      try { localStorage.setItem(PIN_KEY, h); msg.style.color = "#4ade80"; msg.textContent = "✔ New PIN saved on this device."; }
+      catch (e) { msg.style.color = ""; msg.textContent = "Couldn't save the PIN on this device."; }
+      $("qz-newpin").value = ""; $("qz-newpin2").value = "";
+    });
+  });
+
   $("qz-csv").addEventListener("click", function () {
     var esc = function (v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     var lines = [["Date", "Player", "Position", "Total (20)", "Defending (5)", "Attacking (5)", "Build-up (5)", "Pressing (5)"].join(",")];
@@ -282,4 +381,8 @@
     a.remove();
   });
   window.addEventListener("afterprint", function () { document.body.classList.remove("printing-quiz"); });
+  // Lock coach mode whenever another tab is opened
+  document.querySelectorAll(".tab-btn").forEach(function (b) {
+    b.addEventListener("click", function () { if (b.dataset.tab !== "quiz" && coachMode) setCoachMode(false); });
+  });
 })();
