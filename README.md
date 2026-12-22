@@ -9,7 +9,12 @@ Role cards, movement diagrams, transitions, a 6-session training plan, rules & p
 - At the end they get a score out of 20, a level (Match ready → Keep learning), a score for each phase and the questions to look at again.
 - **Read my role card** opens their position's card in the Role Cards tab.
 - **Read questions aloud** is there for players who find reading hard.
-- **Coach: see saved results** lists every result taken on that device, with a CSV download. Results stay in that browser only and are never sent anywhere.
+- **See all results** lists every result taken on that device. **Everyone can view it**, download it as a CSV or print it.
+- **Only the coach can delete results.** Tap **🔒 Coach: unlock to delete** and enter the coach PIN. Then you can delete one result or all of them, change the PIN, and **🔒 Lock** again. Coach mode also locks by itself when you leave the Quiz tab.
+- **Starting coach PIN: `1341`.** Change it on each device the first time you unlock (**Change coach PIN**), because this README is public on GitHub. The PIN is saved on that device as a scrambled fingerprint, never as the PIN itself.
+- Results stay in that browser only and are never sent anywhere.
+
+> **About the PIN:** it stops players deleting results by accident or for fun. It isn't bank-level security: someone who knows how could still clear the browser's data. That removes all the saved results too, so it can't be done quietly.
 
 ## Works on phones, tablets and computers
 

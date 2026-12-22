@@ -118,7 +118,7 @@
     </form>
     <div class="qz-row">
       <button type="button" id="qz-read-card" class="qz-btn">📖 Read my role card first</button>
-      <button type="button" id="qz-coach-btn" class="qz-btn qz-btn-link">Coach: see saved results</button>
+      <button type="button" id="qz-coach-btn" class="qz-btn">📊 See all results</button>
     </div>
   </section>
 
@@ -168,14 +168,14 @@
     </div>
   </section>
 
-  <!-- Coach -->
+  <!-- All results: everyone can view; only the coach can delete -->
   <section id="qz-coach" class="qz-screen" hidden>
-    <div class="section-label">Coach</div>
-    <div class="heading">Saved Results</div>
-    <p class="qz-muted">Results are saved in this browser, on this device only. Nothing is sent anywhere.</p>
+    <div class="section-label">Results</div>
+    <div class="heading">All Results</div>
+    <p class="qz-muted">Everyone can see these results. Only the coach can delete them. Results are saved in this browser, on this device only, and nothing is sent anywhere.</p>
     <div class="qz-card qz-table-wrap">
       <table class="qz-table">
-        <thead><tr><th>Date</th><th>Player</th><th>Position</th><th class="num">Total</th><th class="num">Def</th><th class="num">Att</th><th class="num">Build</th><th class="num">Press</th></tr></thead>
+        <thead><tr><th>Date</th><th>Player</th><th>Position</th><th class="num">Total</th><th class="num">Def</th><th class="num">Att</th><th class="num">Build</th><th class="num">Press</th><th class="qz-del-col" hidden><span class="qz-sr">Delete</span></th></tr></thead>
         <tbody id="qz-coach-rows"></tbody>
       </table>
       <p id="qz-coach-empty" class="qz-muted" hidden>No results yet.</p>
@@ -183,8 +183,42 @@
     <div class="qz-row qz-no-print">
       <button type="button" id="qz-csv" class="qz-btn">⬇️ Download CSV</button>
       <button type="button" id="qz-coach-print" class="qz-btn">🖨️ Print</button>
-      <button type="button" id="qz-clear" class="qz-btn qz-btn-danger">Clear all</button>
       <button type="button" id="qz-back" class="qz-btn qz-btn-primary">Back</button>
+    </div>
+
+    <!-- Coach area -->
+    <div class="qz-coach-area qz-no-print">
+      <button type="button" id="qz-unlock-btn" class="qz-btn">🔒 Coach: unlock to delete</button>
+
+      <form id="qz-pin-form" class="qz-card qz-pin" hidden>
+        <label for="qz-pin">Coach PIN</label>
+        <div class="qz-pin-row">
+          <input id="qz-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required>
+          <button type="submit" class="qz-btn qz-btn-primary">Unlock</button>
+          <button type="button" id="qz-pin-cancel" class="qz-btn">Cancel</button>
+        </div>
+        <p id="qz-pin-msg" class="qz-pin-msg" role="alert"></p>
+      </form>
+
+      <div id="qz-coach-tools" class="qz-card qz-coach-tools" hidden>
+        <p class="qz-coach-on">🔓 Coach mode is on. Tap “🗑 Delete” next to a result to remove it.</p>
+        <div class="qz-row">
+          <button type="button" id="qz-clear" class="qz-btn qz-btn-danger">Delete all results</button>
+          <button type="button" id="qz-change-pin" class="qz-btn">Change coach PIN</button>
+          <button type="button" id="qz-lock" class="qz-btn qz-btn-primary">🔒 Lock</button>
+        </div>
+        <form id="qz-newpin-form" class="qz-pin" hidden>
+          <label for="qz-newpin">New PIN (4 to 12 digits)</label>
+          <input id="qz-newpin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12" required>
+          <label for="qz-newpin2">Type it again</label>
+          <input id="qz-newpin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12" required>
+          <div class="qz-row">
+            <button type="submit" class="qz-btn qz-btn-primary">Save new PIN</button>
+            <button type="button" id="qz-newpin-cancel" class="qz-btn">Cancel</button>
+          </div>
+          <p id="qz-newpin-msg" class="qz-pin-msg" role="alert"></p>
+        </form>
+      </div>
     </div>
   </section>
 </div>
