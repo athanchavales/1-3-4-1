@@ -52,11 +52,18 @@ function buildPitchSVG(selected,phase,maxWidth='200px'){
   return html;
 }
 
+// Turn pairs like "ocb" (LCB/RCB) into the two players they stand for.
+function expandPos(list){
+  return [].concat(...list.map(id => (typeof POS_GROUPS!=='undefined' && POS_GROUPS[id]) ? POS_GROUPS[id] : [id]));
+}
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
 function buildMiniSVG(focusPositions,phase='defend'){
   const players = getPlayers(phase);
   let html = `<svg viewBox="0 0 200 280" class="mini-svg" style="max-width:150px">`;
   html += pitchBase();
-  players.forEach(p=>html+=dot(p.x,p.y,p.color,p.label,focusPositions.includes(p.pos),8));
+  const focus = expandPos(focusPositions);
+  players.forEach(p=>html+=dot(p.x,p.y,p.color,p.label,focus.includes(p.pos),8));
   html += '</svg>';
   return html;
 }
@@ -137,7 +144,7 @@ function renderRoleCard(){
       <div class="role-badge" style="background:${p.color}22;border-color:${p.color};color:${p.color}">${p.num}</div>
       <div style="flex:1;min-width:0">
         <div class="role-name">${p.name} <span style="color:${p.color};font-weight:700">(${p.label})</span></div>
-        <div class="role-sub" style="color:${p.color}">${p.subtitle}</div>
+        <div class="role-sub" style="color:${p.color}">${esc(p.unit)} · 9-a-side · 1-3-4-1</div>
         <div class="phase-indicator" style="background:${P.bg};color:${P.color};border:1px solid ${P.color}44">
           ${P.icon} ${P.label} — ${P.sub}
         </div>
@@ -154,13 +161,20 @@ function renderRoleCard(){
         </div>
       </div>
       <div class="detail-col">
-        <p class="detail-desc">${ph.desc}</p>
-        <div class="moves-label" style="color:${p.color}">Key Movements</div>
+        <p class="detail-desc">${esc(p.job)}</p>
+        <div class="moves-label" style="color:${p.color}">Key Movements — ${P.label}</div>
         <ul class="moves-list">
-          ${ph.moves.map((m,i)=>`<li><span class="move-num" style="color:${p.color}">${i+1}.</span>${m}</li>`).join('')}
+          ${ph.map((m,i)=>`<li><span class="move-num" style="color:${p.color}">${i+1}.</span>${esc(m)}</li>`).join('')}
         </ul>
-        <div class="cue-box" style="background:${p.color}10;border-left-color:${p.color};color:${p.color}">
-          💬 ${ph.cue}
+        <div class="card-extras">
+          <div class="shout-box">
+            <div class="extras-label">📣 Shout it</div>
+            <div class="shout-chips">${p.talk.map(t=>`<span class="shout-chip">${esc(t)}</span>`).join('')}</div>
+          </div>
+          <div class="cue-box remember-box" style="background:${p.color}10;border-left-color:${p.color}">
+            <div class="extras-label" style="color:${p.color}">💡 Remember</div>
+            <div class="remember-text">${esc(p.remember)}</div>
+          </div>
         </div>
       </div>
     </div>
@@ -180,7 +194,7 @@ function renderQuickGrid(){
           <div class="quick-sub" style="color:${pos.color}">${pos.label}</div>
         </div>
       </div>
-      <div class="quick-desc" style="color:#f1f5f9">${pos[currentPhase].desc}</div>
+      <ul class="quick-moves">${pos[currentPhase].map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
     </div>`).join('');
 }
 
@@ -378,7 +392,7 @@ function renderTransitions(){
                   let h2 = `<div class="trans-mini-pitch"><div class="mini-label" style="color:${isD2A?'#f87171':'#34d399'}">${labelText}</div>`;
                   h2 += `<svg viewBox="0 0 200 280" style="width:100%;max-width:140px;display:block;margin:0 auto">`;
                   h2 += pitchBase();
-                  players2.forEach(p => h2 += dot(p.x, p.y, p.color, p.label, p.pos === pl.id));
+                  players2.forEach(p => h2 += dot(p.x, p.y, p.color, p.label, expandPos([pl.id]).includes(p.pos)));
                   h2 += '</svg></div>';
                   return h2;
                 }

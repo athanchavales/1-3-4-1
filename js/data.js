@@ -14,174 +14,342 @@ const PHASES = {
   press: {label:'Pressing',  icon:'🎯', sub:'We just lost it — win it back fast', color:'#fbbf24', bg:'rgba(251,191,36,.15)'}
 };
 
+// ROLE CARDS — copied word for word from the printed Barnet Nightingales role cards.
+// Each position has its job, three points for each phase, its 'Shout it' words and a 'Remember' line.
+// If you change a printed card, change the same words here so the app stays in sync.
 const POSITIONS = [
   {
-    id:"gk",label:"GK",num:"1",name:"Goalkeeper",subtitle:"The Organiser — last line of defence, first attacker",
-    color:"#f472b6",bg:"#2a0a1e",
-    defend:{
-      desc:"Protects the goal and organises the back three from behind. You see the whole pitch, so you lead with your voice.",
-      moves:["Set your position between the ball and the middle of the goal","Organise the back three — tell them when to step up or drop","Catch it if you can; if not, punch or parry wide — never across goal","Call early on crosses: 'KEEPER'S!' or 'AWAY!'","When the wide midfielders drop to make a back five, check the line is flat and tell them"],
-      cue:"Your voice is your best save. Talk all game."
-    },
-    attack:{
-      desc:"Starts attacks fast and stays connected to the back three as a safety option.",
-      moves:["Start attacks fast — roll or throw to a free player","Look for the wide midfielder on the far side first","After a save, get up and look forward before you release it","Push up towards the edge of your box when we are in their half","Stay ready for a back-pass — be our tenth outfield player"],
-      cue:"When we have the ball, you are an extra player. Stay alive and stay available."
-    },
-    build:{
-      desc:"The first passer in the build-up. Plays short when it's on, goes longer when they press high.",
-      moves:["Play short to a centre-back who has split wide","If they press high, go longer — into a midfielder or the striker","Stay available for back-passes — open your body to both sides","Take your time when nobody presses you — calm heads","Call 'TIME!' or 'MAN ON!' so the receiver knows what's coming"],
-      cue:"Short when it's on, long over the press when it's not. You decide — and you tell them."
-    },
-    press:{
-      desc:"Sweeper-keeper when the team presses high. Protects the space behind the back three.",
-      moves:["When we press high, step up to the edge of your box","Sweep up balls played over the top of the back three","Shout where the danger is — you can see it first","Keep the back three connected: 'UP!' or 'HOLD!'","If the press is beaten, get back to your line fast"],
-      cue:"You are the safety net behind the press. Be brave, be loud, be early."
-    }
+    "id": "gk",
+    "label": "GK",
+    "num": "1",
+    "name": "Goalkeeper",
+    "unit": "Goalkeeper",
+    "job": "Last line of defence and first attacker. You see the whole pitch, so you lead with your voice.",
+    "color": "#f472b6",
+    "bg": "#2a0a1e",
+    "defend": [
+      "Set your position between the ball and the middle of the goal.",
+      "Organise the back three — tell them when to step up or drop.",
+      "Catch it if you can; if not, punch or parry wide, never across goal."
+    ],
+    "attack": [
+      "Start attacks fast — roll or throw to a free player.",
+      "Look for the wide midfielder on the far side first.",
+      "After a save, get up and look forward before you release it."
+    ],
+    "build": [
+      "Play short to a centre-back who has split wide.",
+      "If they press high, go longer into a midfielder or the striker.",
+      "Stay available for back-passes — be an extra outfield player."
+    ],
+    "press": [
+      "When we press high, step up to the edge of your box.",
+      "Sweep up balls played over the top of the back three.",
+      "Shout where the danger is — you can see it first."
+    ],
+    "talk": [
+      "Keeper’s!",
+      "Away!",
+      "Time!",
+      "Man on!"
+    ],
+    "remember": "Your voice is your best save. Talk all game."
   },
   {
-    id:"cb",label:"CB",num:"5",name:"Centre-Back",subtitle:"The Anchor — leader of the back three",
-    color:"#818cf8",bg:"#111238",
-    defend:{
-      desc:"Guards the middle of the box, marks the striker and covers behind the other two centre-backs.",
-      moves:["Protect the middle of the box and mark their striker","Lead the line — decide when the back three steps up and drops","Cover behind the LCB or RCB when they go to the ball","Head it high and wide — clear the danger","Stay goal-side of their striker at all times"],
-      cue:"You are the team's anchor. Calm, loud and in the middle."
-    },
-    attack:{
-      desc:"The safety player. Stays back for balance and switches play from side to side.",
-      moves:["Stay as the safety player so we can't be counter-attacked","Switch play from one side to the other","Hold your position on the halfway line when we attack","Attack the ball at corners and free kicks","Keep talking — tell the midfield where the space is"],
-      cue:"Someone has to stay. That's you. Balance wins games."
-    },
-    build:{
-      desc:"Drops in front of the goalkeeper to give an easy pass, then plays into midfield.",
-      moves:["Drop in front of the GK to give an easy pass","Play into midfield; if it's blocked, switch to the free side","Carry the ball forward when nobody presses you","Open your body so you can see both outside centre-backs","Don't force it — a sideways pass that keeps the ball is a good pass"],
-      cue:"Calm on the ball. If one side is blocked, the other side is free."
-    },
-    press:{
-      desc:"Sets the height of the defensive line and wins the long ball when the team presses.",
-      moves:["You decide how high the line is — call it loud: 'UP!', 'HOLD!', 'DROP!'","Squeeze up behind the midfield so the team stays compact","Win the long ball and the second ball","Stay goal-side of their striker at all times","If the press is beaten, drop and delay — don't dive in"],
-      cue:"Up! Hold! Drop! The line goes where your voice tells it."
-    }
+    "id": "lcb",
+    "label": "LCB",
+    "num": "3",
+    "name": "Left Centre-Back",
+    "unit": "Defender",
+    "job": "Defend the left channel, stay connected to the CB and start attacks from the back.",
+    "color": "#60a5fa",
+    "bg": "#0c1a2e",
+    "defend": [
+      "Cover the left channel; tuck in when the ball is on the right.",
+      "Stay goal-side. Show attackers down the line, away from goal.",
+      "Win the first header and the first tackle."
+    ],
+    "attack": [
+      "Step into midfield with the ball when space opens.",
+      "Overlap the LM only when CB and RCB are covering.",
+      "Attack the ball at corners and free kicks."
+    ],
+    "build": [
+      "Split wide towards the touchline when the GK has the ball.",
+      "Open your body so you can see the whole pitch.",
+      "Pass into the LM’s feet or into the LCM between the lines."
+    ],
+    "press": [
+      "Step up with the CB as one line — never alone.",
+      "Squeeze up behind the midfield to keep the team compact.",
+      "Win balls played into the left channel early."
+    ],
+    "talk": [
+      "Step!",
+      "Mine!",
+      "Tuck in!",
+      "Cover!"
+    ],
+    "remember": "Three as one line. If one steps, all step."
   },
   {
-    id:"ocb",label:"LCB/RCB",num:"3 · 2",name:"Left & Right Centre-Backs",subtitle:"The Wall — defend the channels, start attacks from the back",
-    color:"#60a5fa",bg:"#0c1a2e",
-    defend:{
-      desc:"Defend the left and right channels and stay connected to the CB as one line of three.",
-      moves:["Cover your channel; tuck in when the ball is on the other side","Stay goal-side and show attackers down the line, away from goal","Win the first header and the first tackle","Talk to your wide midfielder — two players on their winger","When the wide midfielders drop, you become part of a back five — stay narrow"],
-      cue:"Three as one line. If one steps, all step."
-    },
-    attack:{
-      desc:"Step into midfield with the ball when space opens, and overlap only when the other two are covering.",
-      moves:["Step into midfield with the ball when space opens","Overlap your wide midfielder ONLY when the CB and the other centre-back are covering","Attack the ball at corners and free kicks","Stay level with the CB when you don't have the ball — keep the three as a line","On a turnover, recover to your channel first"],
-      cue:"You can join the attack — but only when the back line is safe behind you."
-    },
-    build:{
-      desc:"Split wide when the goalkeeper has the ball and give an easy pass out from the back.",
-      moves:["Split wide towards the touchline when the GK has the ball","Open your body so you can see the whole pitch","Pass into your wide midfielder's feet or into the central midfielder between the lines","If you're pressed, play back to the GK or across to the CB","Receive on your back foot so your next touch goes forward"],
-      cue:"Make the pitch big. Splitting wide gives the keeper an easy pass."
-    },
-    press:{
-      desc:"Step up with the CB as one line and win balls played into your channel early.",
-      moves:["Step up with the CB as one line — never alone","Squeeze up behind the midfield to keep the team compact","Win balls played into your channel early","If your wide midfielder presses high, cover the space behind them","If the press is beaten, turn and recover to your channel"],
-      cue:"Step together, drop together. One line, one voice."
-    }
+    "id": "cb",
+    "label": "CB",
+    "num": "5",
+    "name": "Centre-Back",
+    "unit": "Defender",
+    "job": "The leader of the back three. Guard the middle, set the line and keep the team balanced.",
+    "color": "#818cf8",
+    "bg": "#111238",
+    "defend": [
+      "Protect the middle of the box and mark the striker.",
+      "Cover behind the LCB or RCB when they go to the ball.",
+      "Head it high and wide — clear the danger."
+    ],
+    "attack": [
+      "Stay as the safety player so we can’t be counter-attacked.",
+      "Switch play from one side to the other.",
+      "Attack the ball at corners and free kicks."
+    ],
+    "build": [
+      "Drop in front of the GK to give an easy pass.",
+      "Play into midfield; if it’s blocked, switch to the free side.",
+      "Carry the ball forward when nobody presses you."
+    ],
+    "press": [
+      "You decide how high the line is — call it loud.",
+      "Win the long ball and the second ball.",
+      "Stay goal-side of their striker at all times."
+    ],
+    "talk": [
+      "Up!",
+      "Hold!",
+      "Drop!",
+      "Squeeze!"
+    ],
+    "remember": "You are the team’s anchor. Calm, loud and in the middle."
   },
   {
-    id:"wm",label:"LM/RM",num:"11 · 7",name:"Left & Right Midfielders",subtitle:"The Engines — width going forward, back five going back",
-    color:"#34d399",bg:"#052e1a",
-    defend:{
-      desc:"Drop back to make a back five when the team is under pressure. Stop crosses and help the centre-back on your side.",
-      moves:["Drop back to make a back five when we are under pressure","Stop crosses — stand between the ball and the box","Help your outside centre-back: two players on their winger","Stay between the ball and our goal","Sprint back — never jog. Recovery runs are non-negotiable"],
-      cue:"Up and down all game. Width going forward, back five going back."
-    },
-    attack:{
-      desc:"Stay wide and high to stretch their defence. Beat your player, cross early and arrive at the back post.",
-      moves:["Stay wide and high to stretch their defence","Take your player on 1v1 or cross early","Arrive at the back post when the ball is on the other side","Combine with the central midfielder and the striker: pass and move","Lose it? Turn and sprint back straight away"],
-      cue:"Wide! Make the pitch big — then attack the back post."
-    },
-    build:{
-      desc:"Hold width on the touchline to give the centre-backs an easy pass, and receive facing forward.",
-      moves:["Hold your width on the touchline — be an easy pass","Receive side-on so you can face forward","Combine with the central midfielder and the striker: pass and move","Check away, then come short — make space before you show","If it's on, go down the line; if not, play inside and go again"],
-      cue:"Turn! Side-on, first touch forward."
-    },
-    press:{
-      desc:"Press their outside defender on the trigger and curve the run to block the pass inside.",
-      moves:["Press their outside defender on the trigger","Curve your run to block the pass inside","Force the ball down the line towards the touchline","If they get past you, sprint back — don't stop","If the ball switches to the other side, tuck in narrow"],
-      cue:"Curve it! Show them the touchline, never the middle."
-    }
+    "id": "rcb",
+    "label": "RCB",
+    "num": "2",
+    "name": "Right Centre-Back",
+    "unit": "Defender",
+    "job": "Defend the right channel, stay connected to the CB and start attacks from the back.",
+    "color": "#60a5fa",
+    "bg": "#0c1a2e",
+    "defend": [
+      "Cover the right channel; tuck in when the ball is on the left.",
+      "Stay goal-side. Show attackers down the line, away from goal.",
+      "Win the first header and the first tackle."
+    ],
+    "attack": [
+      "Step into midfield with the ball when space opens.",
+      "Overlap the RM only when CB and LCB are covering.",
+      "Attack the ball at corners and free kicks."
+    ],
+    "build": [
+      "Split wide towards the touchline when the GK has the ball.",
+      "Open your body so you can see the whole pitch.",
+      "Pass into the RM’s feet or into the RCM between the lines."
+    ],
+    "press": [
+      "Step up with the CB as one line — never alone.",
+      "Squeeze up behind the midfield to keep the team compact.",
+      "Win balls played into the right channel early."
+    ],
+    "talk": [
+      "Step!",
+      "Mine!",
+      "Tuck in!",
+      "Cover!"
+    ],
+    "remember": "Three as one line. If one steps, all step."
   },
   {
-    id:"lcm",label:"LCM",num:"6",name:"Left Central Midfielder",subtitle:"The Holder — protect the back three, keep the ball moving",
-    color:"#c084fc",bg:"#1a0a2e",
-    defend:{
-      desc:"Screens the back three and stays close to the RCM so there's no gap in the middle.",
-      moves:["Screen the back three — block passes into their striker","Stay close to the RCM; no big gap between you","Track runners coming from their midfield","Organise the middle: 'HOLD!', 'SQUEEZE!'","When the wide midfielders drop, you and the RCM become the midfield two — stay compact"],
-      cue:"Look over your shoulder before the ball arrives."
-    },
-    attack:{
-      desc:"Stays back for balance when the RCM goes forward. Switches play and shoots from distance when it opens up.",
-      moves:["If the RCM goes forward, you stay back for balance","Switch play to the far side when it's crowded","Shoot from the edge of the box when it opens up","Stay in front of the back three — the link between defence and attack","Lose it? Press straight away — you're the first one back"],
-      cue:"One goes, one stays. When the RCM goes — you hold."
-    },
-    build:{
-      desc:"Shows for the ball between their players and keeps it moving with one or two touches.",
-      moves:["Show for the ball in the gap between their players","Scan before you receive — know your next pass","One or two touches to keep the ball moving","Receive on the half-turn so you can play forward","If you can't turn, play back and show again"],
-      cue:"Scan! Know your next pass before the ball arrives."
-    },
-    press:{
-      desc:"Presses their midfielder as soon as the ball goes in and cuts out passing lanes through the middle.",
-      moves:["Press their midfielder as soon as the ball goes in","Cut out the passing lanes through the middle","Win the second ball after headers and blocks","Stay connected to the RCM — never both press the same player","If the press is beaten, drop in front of the back three"],
-      cue:"Shut the middle. Make them go wide."
-    }
+    "id": "lm",
+    "label": "LM",
+    "num": "11",
+    "name": "Left Midfielder",
+    "unit": "Midfielder",
+    "job": "The wide engine on the left. Give us width going forward and help make a back five when we defend.",
+    "color": "#34d399",
+    "bg": "#052e1a",
+    "defend": [
+      "Drop back to make a back five when we are under pressure.",
+      "Stop crosses — stand between the ball and the box.",
+      "Help the LCB: two players on their winger."
+    ],
+    "attack": [
+      "Stay wide and high to stretch their defence.",
+      "Take your player on 1v1 or cross early.",
+      "Arrive at the back post when the ball is on the right."
+    ],
+    "build": [
+      "Hold your width on the touchline — be an easy pass.",
+      "Receive side-on so you can face forward.",
+      "Combine with the LCM and the striker: pass and move."
+    ],
+    "press": [
+      "Press their right-sided defender on the trigger.",
+      "Curve your run to block the pass inside.",
+      "If they get past you, sprint back — don’t stop."
+    ],
+    "talk": [
+      "Wide!",
+      "Turn!",
+      "Back post!",
+      "Drop!"
+    ],
+    "remember": "Up and down all game. Width going forward, back five going back."
   },
   {
-    id:"rcm",label:"RCM",num:"8",name:"Right Central Midfielder",subtitle:"The Runner — box to box, link defence to attack",
-    color:"#f87171",bg:"#2a0a0a",
-    defend:{
-      desc:"Gets goal-side quickly when the ball is lost and stays close to the LCM in the middle.",
-      moves:["Get goal-side quickly when we lose the ball","Stay close to the LCM; no big gap between you","Track runners coming from their midfield","Help your wide midfielder when their winger has the ball","Win the ball, then look forward"],
-      cue:"Box to box. Get back first, then go again."
-    },
-    attack:{
-      desc:"Arrives late at the edge of the box to support the striker. Plays one-twos and shoots early.",
-      moves:["Arrive late at the edge of the box to support the striker","Play one-twos with the RM and the striker","Shoot early and hit the target","Check the LCM is holding before you go","Attack the space the striker leaves when they drop"],
-      cue:"Arrive late, arrive fast. When you go forward, check the LCM is holding."
-    },
-    build:{
-      desc:"Shows for the ball between the lines, turns and drives forward when there's space.",
-      moves:["Show for the ball in the gap between their players","Scan before you receive — know your next pass","Turn and drive forward when you have space","Play forward early to the striker's feet","Keep moving after you pass — receive again"],
-      cue:"Turn and drive. Space in front of you? Go."
-    },
-    press:{
-      desc:"Jumps onto their midfielder on the trigger and wins the second ball.",
-      moves:["Jump onto their midfielder on the trigger","Cut out the passing lanes through the middle","Win the second ball after headers and blocks","Press with the striker — the two of you together","If the press is beaten, sprint back goal-side"],
-      cue:"Go with the striker — press as a pair, never alone."
-    }
+    "id": "lcm",
+    "label": "LCM",
+    "num": "6",
+    "name": "Left Central Midfielder",
+    "unit": "Midfielder",
+    "job": "The anchor in midfield. Protect the back three, keep the ball moving and balance the RCM.",
+    "color": "#c084fc",
+    "bg": "#1a0a2e",
+    "defend": [
+      "Screen the back three — block passes into their striker.",
+      "Stay close to the RCM; no big gap between you.",
+      "Track runners coming from their midfield."
+    ],
+    "attack": [
+      "If the RCM goes forward, you stay back for balance.",
+      "Switch play to the far side when it’s crowded.",
+      "Shoot from the edge of the box when it opens up."
+    ],
+    "build": [
+      "Show for the ball in the gap between their players.",
+      "Scan before you receive — know your next pass.",
+      "One or two touches to keep the ball moving."
+    ],
+    "press": [
+      "Press their midfielder as soon as the ball goes in.",
+      "Cut out the passing lanes through the middle.",
+      "Win the second ball after headers and blocks."
+    ],
+    "talk": [
+      "Scan!",
+      "Switch!",
+      "Hold!",
+      "Man on!"
+    ],
+    "remember": "Look over your shoulder before the ball arrives."
   },
   {
-    id:"st",label:"ST",num:"9",name:"Striker",subtitle:"The Focal Point — score goals, hold it up, start the press",
-    color:"#fb923c",bg:"#2a1200",
-    defend:{
-      desc:"Our first defender. Slows their attack and blocks the pass into their midfield.",
-      moves:["You are our first defender — slow their attack down","Stand in the passing lane to their midfielder (cover shadow)","Don't let their centre-backs pass easily","Stay connected to the midfield two — don't get cut off","Be ready to break the moment we win it"],
-      cue:"Defend from the front. Every pass you block is a pass our defence never faces."
-    },
-    attack:{
-      desc:"Runs in behind, attacks the near post on crosses and shoots early.",
-      moves:["Run in behind when a midfielder has the ball facing forward","Attack the near post when the ball goes wide","Shoot early — hit the target","Pin their centre-backs so our midfielders get space","Move across the line to find a gap"],
-      cue:"Hit the target. A shot on goal is never wasted."
-    },
-    build:{
-      desc:"Holds the ball up with back to goal and brings the midfielders into play.",
-      moves:["Hold the ball up with your back to goal; bring others in","Pin their centre-backs to make space for our midfield","Move across the line to find a gap","Show for a longer pass when the keeper is pressed","Lay it off and spin — go again"],
-      cue:"Feet! Hold it, bring them in, then turn and go."
-    },
-    press:{
-      desc:"Starts the press on a trigger and curves the run to force the ball one way.",
-      moves:["Start the press on a trigger: bad touch, back pass or square pass","Curve your run to force the ball one way","Don't press alone — check the team is coming with you","Block the pass back to their keeper or centre-back","If the press is beaten, drop in front of the midfield"],
-      cue:"Press! Curve the run and bring the team with you."
-    }
+    "id": "rcm",
+    "label": "RCM",
+    "num": "8",
+    "name": "Right Central Midfielder",
+    "unit": "Midfielder",
+    "job": "The box-to-box runner. Link defence to attack and get into the box to support the striker.",
+    "color": "#f87171",
+    "bg": "#2a0a0a",
+    "defend": [
+      "Get goal-side quickly when we lose the ball.",
+      "Stay close to the LCM; no big gap between you.",
+      "Track runners coming from their midfield."
+    ],
+    "attack": [
+      "Arrive late at the edge of the box to support the striker.",
+      "Play one-twos with the RM and the striker.",
+      "Shoot early and hit the target."
+    ],
+    "build": [
+      "Show for the ball in the gap between their players.",
+      "Scan before you receive — know your next pass.",
+      "Turn and drive forward when you have space."
+    ],
+    "press": [
+      "Jump onto their midfielder on the trigger.",
+      "Cut out the passing lanes through the middle.",
+      "Win the second ball after headers and blocks."
+    ],
+    "talk": [
+      "Scan!",
+      "Go!",
+      "One-two!",
+      "Man on!"
+    ],
+    "remember": "Box to box. When you go forward, check the LCM is holding."
+  },
+  {
+    "id": "rm",
+    "label": "RM",
+    "num": "7",
+    "name": "Right Midfielder",
+    "unit": "Midfielder",
+    "job": "The wide engine on the right. Give us width going forward and help make a back five when we defend.",
+    "color": "#34d399",
+    "bg": "#052e1a",
+    "defend": [
+      "Drop back to make a back five when we are under pressure.",
+      "Stop crosses — stand between the ball and the box.",
+      "Help the RCB: two players on their winger."
+    ],
+    "attack": [
+      "Stay wide and high to stretch their defence.",
+      "Take your player on 1v1 or cross early.",
+      "Arrive at the back post when the ball is on the left."
+    ],
+    "build": [
+      "Hold your width on the touchline — be an easy pass.",
+      "Receive side-on so you can face forward.",
+      "Combine with the RCM and the striker: pass and move."
+    ],
+    "press": [
+      "Press their left-sided defender on the trigger.",
+      "Curve your run to block the pass inside.",
+      "If they get past you, sprint back — don’t stop."
+    ],
+    "talk": [
+      "Wide!",
+      "Turn!",
+      "Back post!",
+      "Drop!"
+    ],
+    "remember": "Up and down all game. Width going forward, back five going back."
+  },
+  {
+    "id": "st",
+    "label": "ST",
+    "num": "9",
+    "name": "Striker",
+    "unit": "Attacker",
+    "job": "The focal point. Score goals, hold the ball up and start our press from the front.",
+    "color": "#fb923c",
+    "bg": "#2a1200",
+    "defend": [
+      "You are our first defender — slow their attack down.",
+      "Stand in the passing lane to their midfielder (cover shadow).",
+      "Don’t let their centre-backs pass easily."
+    ],
+    "attack": [
+      "Run in behind when a midfielder has the ball facing forward.",
+      "Attack the near post when the ball goes wide.",
+      "Shoot early and hit the target."
+    ],
+    "build": [
+      "Hold the ball up with your back to goal; bring others in.",
+      "Pin their centre-backs to make space for our midfield.",
+      "Move across the line to find a gap."
+    ],
+    "press": [
+      "Start the press on a trigger: bad touch, back pass or square pass.",
+      "Curve your run to force the ball one way.",
+      "Don’t press alone — check the team is coming with you."
+    ],
+    "talk": [
+      "Feet!",
+      "In behind!",
+      "Press!",
+      "Hold it!"
+    ],
+    "remember": "Hit the target. A shot on goal is never wasted."
   }
 ];
 
@@ -255,8 +423,11 @@ const PRINCIPLES = [
   {icon:"⚖️",title:"Every attacker needs a cover",desc:"When the RCM goes, the LCM holds. When an outside centre-back overlaps, the other two cover. Balance is what keeps the system safe."}
 ];
 
-const POS_COLOR = {gk:"#f472b6",cb:"#818cf8",ocb:"#60a5fa",wm:"#34d399",lcm:"#c084fc",rcm:"#f87171",st:"#fb923c"};
-const POS_LABEL = {gk:"GK",cb:"CB",ocb:"LCB/RCB",wm:"LM/RM",lcm:"LCM",rcm:"RCM",st:"ST"};
+const POS_COLOR = {gk:"#f472b6",lcb:"#60a5fa",cb:"#818cf8",rcb:"#60a5fa",lm:"#34d399",lcm:"#c084fc",rcm:"#f87171",rm:"#34d399",st:"#fb923c",
+                   ocb:"#60a5fa",wm:"#34d399"};
+const POS_LABEL = {gk:"GK",lcb:"LCB",cb:"CB",rcb:"RCB",lm:"LM",lcm:"LCM",rcm:"RCM",rm:"RM",st:"ST",ocb:"LCB/RCB",wm:"LM/RM"};
+// Pairs used as shorthand in sessions and transitions
+const POS_GROUPS = {ocb:["lcb","rcb"], wm:["lm","rm"]};
 const DRILL_TYPE = {
   "warm-up":{bg:"rgba(255,230,0,.1)",color:"#FFE600",label:"Warm-Up"},
   "drill":  {bg:"rgba(96,165,250,.1)",color:"#60a5fa",label:"Drill"},
@@ -275,13 +446,13 @@ const SHAPES = {
 };
 const PLAYER_LIST = [
   {id:'gk', label:'GK', pos:'gk'},
-  {id:'lcb',label:'LCB',pos:'ocb'},
+  {id:'lcb',label:'LCB',pos:'lcb'},
   {id:'cb', label:'CB', pos:'cb'},
-  {id:'rcb',label:'RCB',pos:'ocb'},
-  {id:'lm', label:'LM', pos:'wm'},
+  {id:'rcb',label:'RCB',pos:'rcb'},
+  {id:'lm', label:'LM', pos:'lm'},
   {id:'lcm',label:'LCM',pos:'lcm'},
   {id:'rcm',label:'RCM',pos:'rcm'},
-  {id:'rm', label:'RM', pos:'wm'},
+  {id:'rm', label:'RM', pos:'rm'},
   {id:'st', label:'ST', pos:'st'}
 ];
 
@@ -299,17 +470,29 @@ const ARROWS = {
     build:[[100,210,100,226],[100,232,80,188]],
     press:[[100,222,100,186]]
   },
-  ocb:{
-    defend:[[60,218,40,200],[140,218,160,200]],
+  lcb:{
+    defend:[[60,218,40,200]],
     attack:[[52,168,24,104]],
-    build:[[58,218,34,226],[142,218,166,226]],
-    press:[[60,216,58,182],[140,216,142,182]]
+    build:[[58,218,34,226]],
+    press:[[60,216,58,182]]
   },
-  wm:{
-    defend:[[22,150,22,202],[178,150,178,202]],
-    attack:[[20,72,72,30],[180,72,180,40]],
-    build:[[16,150,18,110],[184,150,182,110]],
-    press:[[34,96,46,58],[166,96,154,58]]
+  rcb:{
+    defend:[[140,218,160,200]],
+    attack:[[148,168,176,104]],
+    build:[[142,218,166,226]],
+    press:[[140,216,142,182]]
+  },
+  lm:{
+    defend:[[22,150,22,202]],
+    attack:[[20,72,72,30]],
+    build:[[16,150,18,110]],
+    press:[[34,96,46,58]]
+  },
+  rm:{
+    defend:[[178,150,178,202]],
+    attack:[[180,72,128,30]],
+    build:[[184,150,182,110]],
+    press:[[166,96,154,58]]
   },
   lcm:{
     defend:[[76,170,92,150]],
