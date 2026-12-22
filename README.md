@@ -46,6 +46,10 @@ The scripts must load in this order: `data.js`, `app.js`, `questions.js`, `quiz.
 - **Movement arrows:** edit `ARROWS` (one set per player), given as `[startX, startY, endX, endY]`.
 - **Position colours:** edit `POS_COLOR`.
 
+## After an update: make sure phones get the new files
+
+Browsers keep copies of `style.css` and the `.js` files. `index.html` links them with a version number, for example `css/style.css?v=20261222-2`. **When you change any CSS or JS file, change that number in `index.html` too** (all five links): every browser will then fetch the new files instead of an old copy.
+
 ## Put it on GitHub Pages
 
 1. Upload **all** the files and folders (`index.html`, `css/`, `js/` with all four scripts, `assets/`, `README.md`, `.nojekyll`) to your repository, keeping the folders as they are.
